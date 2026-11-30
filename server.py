@@ -30,7 +30,10 @@ def generate_narration(
     if not text or not text.strip():
         raise ValueError("Please provide narration text.")
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+    api_key=api_key,
+    http_options={"api_version": "v1beta"}
+    )
     direction = (
         f"Speak in {language}. Narrator direction: {style}. "
         f"Emotional delivery: {emotion}. Pace: {pace}. "
